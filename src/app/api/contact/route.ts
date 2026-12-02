@@ -174,7 +174,6 @@ export async function POST(request: Request) {
     .filter(Boolean)
     .join("\n\n");
 
-  let delivery: { response: string; accepted: number; rejected: number; host: string };
   try {
     const info = await transporter.sendMail({
       from: { name: fromName, address: from },
@@ -183,18 +182,16 @@ export async function POST(request: Request) {
       subject: source === "evaluation" ? "New case evaluation request" : "New website contact message",
       text,
     });
-    delivery = {
-      response: String(info.response ?? ""),
+    console.log("Contact form email sent:", {
+      response: info.response,
       accepted: info.accepted.length,
       rejected: info.rejected.length,
-      host: host.replace(/^([^.]{0,4})[^.]*/, "$1…"),
-    };
-    console.log("Contact form email sent:", { ...delivery, messageId: info.messageId });
+      messageId: info.messageId,
+    });
   } catch (error) {
     console.error("Contact form email delivery failed:", error);
     return responseError(502, "The message could not be delivered. Please call the office directly.");
   }
 
-  // TEMP diagnostic: remove once delivery is confirmed.
-  return NextResponse.json({ message: "Your message has been received.", delivery });
+  return NextResponse.json({ message: "Your message has been received." });
 }
