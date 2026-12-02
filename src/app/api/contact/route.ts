@@ -141,7 +141,7 @@ export async function POST(request: Request) {
   const user = process.env.SMTP_USER?.trim();
   const pass = process.env.SMTP_PASS;
   const to = process.env.TO_EMAIL?.trim();
-  const from = process.env.FROM_EMAIL?.trim();
+  const from = process.env.FROM_EMAIL?.trim() || user;
   const fromName = process.env.FROM_NAME?.trim() || "Law Office of James M. Burns";
 
   if (!host || !Number.isInteger(port) || port < 1 || port > 65535 || !to || !from) {
@@ -153,7 +153,9 @@ export async function POST(request: Request) {
     return responseError(503, "The contact service is temporarily unavailable. Please call the office.");
   }
 
-  const secure = secureSetting === "true" || (secureSetting !== "false" && port === 465);
+  // Port 465 uses implicit TLS; 587 uses STARTTLS. A mismatched SMTP_SECURE breaks the handshake.
+  const secure =
+    port === 465 ? true : port === 587 ? false : secureSetting === "true";
   const transporter = nodemailer.createTransport({
     host,
     port,
