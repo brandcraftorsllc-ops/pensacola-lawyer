@@ -65,7 +65,7 @@ export function Footer() {
               <a href={SITE_PHONE_LINK}>{SITE_PHONE}</a>
             </li>
             <li>
-              <span>Email (not confirmed by source):</span>
+              <span>Email:</span>
               <a href={SITE_EMAIL_LINK}>{SITE_EMAIL}</a>
             </li>
             <li>

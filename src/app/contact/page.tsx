@@ -28,7 +28,7 @@ export default function ContactPage() {
               <a href={SITE_PHONE_LINK}>{contactPage.phone}</a>
             </div>
             <div>
-              <span className="eyebrow">Email (not confirmed by source)</span>
+              <span className="eyebrow">Email</span>
               <a href={SITE_EMAIL_LINK}>{contactPage.email}</a>
             </div>
             <div>
