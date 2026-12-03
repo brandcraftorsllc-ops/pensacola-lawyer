@@ -28,10 +28,10 @@ export default function AttorneyPage() {
             <div className={styles.profileAside}>
               <figure className={styles.portrait} data-reveal="left">
                 <Image
-                  src="/images/headshot-placeholder.png"
-                  alt="Law Office of James M. Burns"
-                  width={1024}
-                  height={1365}
+                  src="/images/james-m-burns.jpg"
+                  alt="James M. Burns, Pensacola family law and criminal defense attorney"
+                  width={688}
+                  height={1024}
                   sizes="(max-width: 760px) 88vw, (max-width: 1100px) 42vw, 34vw"
                 />
               </figure>

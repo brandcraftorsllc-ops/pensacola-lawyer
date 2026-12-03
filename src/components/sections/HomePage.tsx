@@ -196,10 +196,10 @@ export function HomePage() {
         <div className="container about-grid">
           <div className="portrait-wrap">
             <Image
-              src="/images/headshot-placeholder.png"
-              alt="Law Office of James M. Burns"
-              width={1024}
-              height={1365}
+              src="/images/james-m-burns.jpg"
+              alt="James M. Burns, Pensacola family law and criminal defense attorney"
+              width={688}
+              height={1024}
               sizes="(max-width: 600px) 90vw, 40vw"
             />
           </div>
